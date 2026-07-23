@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<!-- Cooper Hewitt (brand display font) + Inter (body font) -->
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/cooper-hewitt">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ============================================================
+   EDIT ME — everything you'll want to change lives up here,
+   or in the "EDIT YOUR CONTENT HERE" script block near the
+   bottom of this file. You should not need to touch anything
+   in between unless you want to change the actual layout.
+   ============================================================ */
+
+:root{
+  --brown: #4B2D20;   /* primary text / dark sections */
+  --brown-deep: #241209; /* near-black, big headlines */
+  --gold: #DFA432;    /* accent color, links, buttons */
+  --gold-tint: #F6E8C8; /* soft card background */
+  --cream: #F1F1EF;   /* main page background */
+  --white: #FFFFFF;
+
+  --display: 'Cooper Hewitt', 'Inter', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--cream);
+  color:var(--brown);
+  font-family:var(--body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{ color:inherit; text-decoration:none; }
+
+img{ max-width:100%; display:block; }
+
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--display);
+  color:var(--brown-deep);
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+
+/* ---------- NAV ---------- */
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(241,241,239,0.9);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(75,45,32,0.1);
+}
+
+nav .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:20px;
+  padding-bottom:20px;
+}
+
+.nav-name{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:0.02em;
+  color:var(--brown-deep);
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-size:14px;
+  font-weight:500;
+  color:var(--brown);
+  position:relative;
+  padding-bottom:2px;
+}
+
+.nav-links a:hover{ color:var(--gold); }
+
+.nav-cta{
+  background:var(--brown-deep);
+  color:var(--cream) !important;
+  padding:10px 20px;
+  border-radius:100px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.nav-cta:hover{ background:var(--gold); color:var(--brown-deep) !important; }
+
+/* mobile nav toggle */
+.nav-toggle{ display:none; background:none; border:none; font-size:24px; color:var(--brown-deep); cursor:pointer; }
+
+@media (max-width:760px){
+  .nav-links{
+    position:fixed;
+    top:64px; left:0; right:0;
+    flex-direction:column;
+    background:var(--cream);
+    padding:24px 32px;
+    gap:20px;
+    border-bottom:1px solid rgba(75,45,32,0.1);
+    display:none;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-toggle{ display:block; }
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+  padding:120px 0 100px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero .eyebrow{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(42px, 8vw, 88px);
+  line-height:0.98;
+  margin-bottom:28px;
+}
+
+.hero h1 .accent{
+  color:var(--gold);
+  text-decoration:underline;
+  text-decoration-thickness:6px;
+  text-underline-offset:10px;
+  text-decoration-color:var(--gold);
+}
+
+.hero p{
+  font-size:19px;
+  max-width:560px;
+  color:var(--brown);
+  opacity:0.85;
+  margin-bottom:36px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 28px;
+  border-radius:100px;
+  font-weight:600;
+  font-size:15px;
+  transition:all 0.2s ease;
+  border:1.5px solid var(--brown-deep);
+}
+
+.btn-primary{
+  background:var(--brown-deep);
+  color:var(--cream);
+}
+.btn-primary:hover{ background:var(--gold); border-color:var(--gold); color:var(--brown-deep); }
+
+.btn-secondary{
+  background:transparent;
+  color:var(--brown-deep);
+}
+.btn-secondary:hover{ background:var(--brown-deep); color:var(--cream); }
+
+/* ---------- SECTION LABELS ---------- */
+
+.section{ padding:90px 0; }
+.section-alt{ background:var(--white); }
+
+.eyebrow-label{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+
+.section-title{
+  font-size:clamp(30px, 4vw, 44px);
+  margin-bottom:16px;
+}
+
+.section-sub{
+  max-width:560px;
+  opacity:0.8;
+  margin-bottom:56px;
+  font-size:16px;
+}
+
+/* ---------- ABOUT ---------- */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:64px;
+  align-items:center;
+}
+
+.about-photo{
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:20px;
+  background:var(--gold-tint);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--brown);
+  font-size:14px;
+  font-weight:500;
+  text-align:center;
+  padding:24px;
+  border:1.5px dashed var(--gold);
+  overflow:hidden;
+}
+.about-photo img{ width:100%; height:100%; object-fit:cover; border-radius:20px; }
+
+.about-text p{ margin-bottom:18px; opacity:0.85; }
+
+.stat-row{
+  display:flex;
+  gap:40px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.stat h3{ font-size:32px; margin-bottom:4px; }
+.stat span{ font-size:13px; opacity:0.7; }
+
+@media (max-width:760px){
+  .about-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- WORK GRID ---------- */
+
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:28px;
+}
+
+.work-card{
+  background:var(--white);
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(75,45,32,0.08);
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+  display:block;
+}
+
+.work-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(75,45,32,0.12);
+}
+
+.work-thumb{
+  aspect-ratio:4/3;
+  background:var(--gold-tint);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--brown);
+  font-size:14px;
+  font-weight:500;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+.work-thumb img{ width:100%; height:100%; object-fit:cover; }
+
+.work-info{
+  padding:24px 26px 28px;
+}
+
+.work-tag{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:8px;
+  display:block;
+}
+
+.work-info h3{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.work-info p{
+  font-size:14px;
+  opacity:0.75;
+  margin-bottom:14px;
+}
+
+.work-link{
+  font-size:14px;
+  font-weight:600;
+  color:var(--brown-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.work-card:hover .work-link{ color:var(--gold); }
+
+@media (max-width:760px){
+  .work-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- SERVICES ---------- */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+
+.service-card{
+  padding:32px 28px;
+  border-radius:16px;
+  border:1px solid rgba(75,45,32,0.1);
+}
+
+.service-card .num{
+  font-family:var(--display);
+  font-size:16px;
+  color:var(--gold);
+  font-weight:900;
+  margin-bottom:16px;
+  display:block;
+}
+
+.service-card h3{ font-size:19px; margin-bottom:10px; }
+.service-card p{ font-size:14px; opacity:0.75; }
+
+@media (max-width:760px){
+  .services-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- CONTACT / FOOTER ---------- */
+
+.contact{
+  background:var(--brown-deep);
+  color:var(--cream);
+  padding:100px 0 60px;
+}
+
+.contact h2{
+  color:var(--cream);
+  font-size:clamp(32px,5vw,56px);
+  margin-bottom:20px;
+  max-width:700px;
+}
+
+.contact p{
+  opacity:0.7;
+  max-width:480px;
+  margin-bottom:40px;
+  font-size:16px;
+}
+
+.contact-email{
+  font-family:var(--display);
+  font-size:clamp(24px, 4vw, 34px);
+  color:var(--gold);
+  font-weight:700;
+  display:inline-block;
+  margin-bottom:56px;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:6px;
+}
+.contact-email:hover{ opacity:0.8; }
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:32px;
+  border-top:1px solid rgba(241,241,239,0.15);
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.socials{
+  display:flex;
+  gap:24px;
+  list-style:none;
+}
+
+.socials a{
+  font-size:14px;
+  font-weight:500;
+  opacity:0.85;
+}
+.socials a:hover{ opacity:1; color:var(--gold); }
+
+.footer-note{
+  font-size:13px;
+  opacity:0.5;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="nav-name" id="navNameSlot">Shama Solomon</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow" id="heroEyebrow">Graphic Designer | Brand Visual Designer</div>
+    <h1 id="heroHeading">Design that <span class="accent" style="font-weight:700;">Capture Attention</span><br>and Leave a Lasting Impression.</h1>
+    <p id="heroSub">I'm Shama Solomon, a graphic designer passionate about creating clean, strategic, and visually compelling designs that help brands communicate with confidence. From promotional flyers and brand identities to marketing materials and social media graphics, every design is crafted to make your message impossible to ignore.</p>
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">View My Portfolio</a>
+      <a href="#contact" class="btn btn-secondary">Let's Work Together</a>
+    </div>
+  </div>
+</header>
+
+<section class="section section-alt" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo" id="aboutPhotoSlot">
+        Replace this block with your photo<br>(see instructions at bottom of file)
+      </div>
+      <div class="about-text">
+        <div class="eyebrow-label">About</div>
+        <h2 class="section-title">Hi, I'm Shama Solomon.</h2>
+        <p id="aboutParagraph1">I'm a graphic designer who believes great design is more than making things look beautiful—it's about communicating ideas clearly, attracting the right audience, and leaving a memorable impression. I help businesses, brands, and entrepreneurs bring their vision to life through creative, intentional design.</p>
+        <p id="aboutParagraph2">My specialty is creating designs that are clean, engaging, and purpose-driven. Whether it's a promotional flyer, marketing campaign, event design, or complete brand identity, I focus on delivering visuals that not only look professional but also help my clients achieve their goals.</p>
+        <div class="stat-row" id="statRow">
+          <div class="stat"><h3>200+</h3><span>Design Projects</span></div>
+          <div class="stat"><h3>5+</h3><span>Years of Design Experience</span></div>
+          <div class="stat"><h3>100%</h3><span>Client satisfaction</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="eyebrow-label">Selected Work</div>
+    <h2 class="section-title">Projects I'm Proud Of</h2>
+    <p class="section-sub">A collection of designs created for businesses, and brands—from promotional flyers and social media campaigns to branding and marketing materials. Every project reflects creativity, strategy, and attention to detail.</p>
+    <div class="work-grid" id="workGrid">
+      <!-- Work cards are generated automatically from the PROJECTS list at the bottom of the file -->
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <div class="eyebrow-label">How I Can Help Your Brand</div>
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">Whether you're building a business, promoting a product, or growing your online presence, here are some of the creative services I offer.</p>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Service cards are generated automatically from the SERVICES list at the bottom of the file -->
+    </div>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow-label" style="color:var(--gold)">Get In Touch</div>
+    <h2>Let's Bring Your Ideas to Life.</h2>
+    <p id="contactSub">Whether you're a business owner, startup, or personal brand, I'd love to help you create visuals that truly represent your vision. Let's work together to create something amazing.</p>
+    <a href="mailto:you@example.com" class="contact-email" id="contactEmail">shamasolomon2@gmail.com</a>
+    <div class="footer-bottom">
+      <ul class="socials" id="socialsList">
+        <!-- Social links are generated automatically from the SOCIALS list at the bottom of the file -->
+      </ul>
+      <div class="footer-note" id="footerNote">&copy; 2026 Shama Solomon. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT YOUR CONTENT HERE
+   ============================================================
+   This is the only section you need to touch to update the
+   site. Change the text between the quote marks " " for any
+   field below, save the file, and refresh your browser.
+
+   Do not delete the commas, quote marks, or curly brackets —
+   only change the text inside the quotes.
+   ============================================================ */
+
+// ---- BASIC INFO ----
+document.getElementById('navNameSlot').textContent   = "Shama Solomon";
+document.getElementById('heroEyebrow').textContent   = "Graphic Designer";
+document.getElementById('contactEmail').textContent  = "shamasolomon2@gmail.com";
+document.getElementById('contactEmail').href         = "mailto:shamasolomon2@gmail.com";
+document.getElementById('footerNote').textContent    = "© 2026 Shama Solomon. All rights reserved.";
+
+// ---- PROJECTS ----
+// Add, remove, or edit as many projects as you like.
+// image: paste a link to your image (e.g. from Canva > Share > "Link", or any hosted image URL). Leave blank ("") to show a placeholder box.
+// link: where the card goes when clicked (a Canva design link, live site, Behance/Instagram post, PDF, etc.)
+const PROJECTS = [
+  {
+    tag: "Brand Identity",
+    title: "Complete Brand Identity System",
+    description: "Designed a cohesive visual identity that gives businesses a professional, memorable, and consistent brand presence across every platform.",
+    image: "",
+    link: "#"
+  },
+  {
+    tag: "ADVERTISING DESIGN",
+    title: "Product Advertising Campaign",
+    description: "Created compelling promotional visuals that highlight products, communicate value clearly, and encourage customer engagement.",
+    image: "",
+    link: "#"
+  },
+  {
+    tag: "Event Branding",
+    title: "Conference & Event Promotion",
+    description: "Developed impactful promotional materials that built anticipation, reinforced the event's identity, and delivered a cohesive visual experience.",
+    image: "",
+    link: "#"
+  },
+  {
+    tag: "MARKETING DESIGN",
+    title: "Marketing & Promotional Flyer",
+    description: "Designed attention-grabbing marketing materials that communicate key messages effectively while maintaining a clean, modern, and professional aesthetic.",
+    image: "",
+    link: "#"
+  }
+];
+
+// ---- SERVICES ----
+const SERVICES = [
+  { title: "Brand Identity Design", description: "Create a distinctive and cohesive visual identity that reflects your brand's personality and builds recognition across every touchpoint. From logos and colour systems to typography and brand guidelines, I design identities that help businesses stand out with confidence." },
+  { title: "Marketing & Advertising Design", description: "Capture attention and communicate your message with impactful promotional materials. Whether you're launching a product, running a campaign, or promoting a service, I create designs that are visually engaging, strategic, and results-driven." },
+  { title: "Event & Campaign Design", description: "Bring your events and campaigns to life with creative visuals that build excitement and strengthen your message. From conferences and corporate events to product launches and special promotions, I design cohesive marketing materials that leave a memorable impression." },
+  { title: "Print & Publication Design", description: "Well-crafted brochures, flyers, posters, company profiles, catalogues, and other print materials designed to communicate clearly and leave a lasting impression." }
+];
+
+// ---- SOCIAL / CONTACT LINKS ----
+const SOCIALS = [
+  { label: "Instagram", link: "https://www.instagram.com/_shama_media" },
+  { label: "Behance", link: "https://www.behance.net/shamasolomon1" },
+  { label: "LinkedIn", link: "www.linkedin.com/in/shama-solomon-696181189" }
+];
+
+/* ============================================================
+   Nothing below this line needs to change — this just builds
+   the page from the lists above.
+   ============================================================ */
+
+const workGrid = document.getElementById('workGrid');
+PROJECTS.forEach(p => {
+  const card = document.createElement('a');
+  card.href = p.link;
+  card.className = 'work-card';
+  card.target = "_blank";
+  card.rel = "noopener";
+  card.innerHTML = `
+    <div class="work-thumb">
+      ${p.image ? `<img src="${p.image}" alt="${p.title}">` : `Add project image`}
+    </div>
+    <div class="work-info">
+      <span class="work-tag">${p.tag}</span>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <span class="work-link">View project &rarr;</span>
+    </div>
+  `;
+  workGrid.appendChild(card);
+});
+
+const servicesGrid = document.getElementById('servicesGrid');
+SERVICES.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'service-card';
+  card.innerHTML = `
+    <span class="num">${String(i+1).padStart(2,'0')}</span>
+    <h3>${s.title}</h3>
+    <p>${s.description}</p>
+  `;
+  servicesGrid.appendChild(card);
+});
+
+const socialsList = document.getElementById('socialsList');
+SOCIALS.forEach(s => {
+  const li = document.createElement('li');
+  li.innerHTML = `<a href="${s.link}" target="_blank" rel="noopener">${s.label}</a>`;
+  socialsList.appendChild(li);
+});
+
+// mobile nav toggle
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>
